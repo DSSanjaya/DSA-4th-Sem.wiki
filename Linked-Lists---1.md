@@ -1,4 +1,3 @@
-# Linked Lists
 
 ### 1] Insert a Node at the Tail of a Linked List 
 
