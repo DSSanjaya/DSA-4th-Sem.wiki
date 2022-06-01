@@ -128,3 +128,38 @@ void main()
     largest(a,n);
 }
 ```
+
+### 5] Array of structures
+```
+#include<stdio.h>
+
+typedef struct student
+{
+    int id;
+    char name[20];
+}s;
+
+void read_data(s a[50], int n)
+{
+    printf("Enter student's name and id : \n");
+    for(int i=0; i<n; i++)
+        scanf("%s %d", a[i].name, &a[i].id);
+}
+
+void display_data(s a[50], int n)
+{
+    printf("Student details : \n");
+    for(int i=0; i<n; i++)
+        printf("%d - %s\n", a[i].id, a[i].name);
+}
+
+void main()
+{
+    int n;
+    s a[50];
+    printf("Enter the no. of students : ");
+    scanf("%d", &n);
+    read_data(a,n);
+    display_data(a,n);
+}
+```
