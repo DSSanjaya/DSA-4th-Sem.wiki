@@ -163,3 +163,41 @@ void main()
     display_data(a,n);
 }
 ```
+
+### 5] Structure - Dynamic Memory Allocation
+```
+#include<stdio.h>
+#include<stdlib.h>
+
+typedef struct student
+{
+    int id;
+    char name[20];
+}s;
+
+void read_data(s *ptr, int n)
+{
+    printf("Enter name & id : \n");
+    for(int i=0; i<n; i++)
+        scanf("%s %d", (ptr+i)->name, (ptr+i)->id);
+}
+
+void display_data(s *ptr, int n)
+{
+    printf("Student details : \n");
+    for(int i=0; i<n; i++)
+        printf("%d - %s\n", (ptr+i)->id, (ptr+i)->name);
+}
+
+void main()
+{
+    int n;
+    printf("Enter the no. of students : ");
+    scanf("%d",&n);
+    s *ptr = (s*)malloc(5*sizeof(s));
+    if(ptr==NULL)
+       exit(0);
+    read_data(ptr, n);
+    display_data(ptr, n);
+}
+```
